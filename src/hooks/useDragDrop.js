@@ -13,15 +13,15 @@ export const isPastMiddle = (e, axis = "y") => {
 */
 export function useDragDrop(actions) {
   const [drag, setD] = useState(null);
-  const [over, setO] = useState(null);
+  const [over, setOver] = useState(null);
 
   const end = () => {
     setD(null);
-    setO(null);
+    setOver(null);
   };
 
   // Only update state when the target really changed
-  const hover = (next) => setO((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  const hover = (next) => setOver((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
 
   const source = (type, id) => ({
     draggable: true,
@@ -44,5 +44,5 @@ export function useDragDrop(actions) {
 
   const allowDrop = (e) => drag && e.preventDefault();
 
-  return { drag, over, setO: hover, source, drop, allowDrop };
+  return { drag, over, setOver: hover, source, drop, allowDrop };
 }
