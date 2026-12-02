@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Special Elite", "Courier New", monospace;
+  --color-mat: #15201c;
+  --color-paper: #f6f1e3;
+  --color-ink: #1d1b16;
+  --color-tape-mustard: #f2c14e;
+  --color-tape-sky: #7cc6e8;
+  --color-tape-rose: #f29aa8;
+  --color-tape-mint: #8fd8a6;
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.25), 0 8px 16px -8px rgb(0 0 0 / 0.6);
+}
+
+/* a dark green page with a faint dot grid */
+body {
+  min-height: 100vh;
+  background-color: var(--color-mat);
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tape-mustard);
+  outline-offset: 2px;
+}
